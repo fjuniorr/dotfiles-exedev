@@ -1,15 +1,7 @@
 #!/usr/bin/env bash
-# Strip any previously managed dotfiles blocks from the existing ~/.bashrc,
-# then wrap what is left in fresh ones. chezmoi pipes the current target on
-# stdin and uses our stdout as the new target.
-#
-# The env block goes first because the stock ~/.bashrc returns early in a
-# non-interactive shell, and `ssh host cmd` needs those exports too.
-cat <<'EOF'
-# >>> dotfiles env >>>
-[ -f "$HOME/.local/share/dotfiles/env.sh" ] && . "$HOME/.local/share/dotfiles/env.sh"
-# <<< dotfiles env <<<
-EOF
+# Strip any previously managed dotfiles block from the existing ~/.bashrc,
+# then append a fresh one. chezmoi pipes the current target on stdin and
+# uses our stdout as the new target.
 awk '
   /^# >>> dotfiles.*>>>$/ {skip=1}
   !skip {print}
